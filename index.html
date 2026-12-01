@@ -176,20 +176,21 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       background: rgba(4, 20, 41, 0.75);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 5px 12px 5px 10px;
+      padding: 5px 14px 5px 12px;
       border-radius: var(--radius-full);
       box-shadow: var(--shadow-sm);
     }
 
     .header-brand img {
-      height: 20px;
+      height: 28px;
       width: auto;
       display: block;
+      object-fit: contain;
     }
 
     .header-brand span {
@@ -207,7 +208,126 @@
     .header-controls {
       pointer-events: auto;
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Switcher Dropdown */
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-btn {
+      background: rgba(4, 20, 41, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-family: var(--font-family);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-btn:hover,
+    .lang-btn:focus-visible,
+    .lang-switcher.open .lang-btn {
+      background: rgba(246, 166, 35, 0.2);
+      border-color: var(--gold-500);
+      color: var(--gold-500);
+      transform: translateY(-1px);
+    }
+
+    .lang-flag {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .lang-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition-fast);
+      opacity: 0.85;
+    }
+
+    .lang-switcher.open .lang-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 178px;
+      background: rgba(4, 20, 41, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+      z-index: 120;
+    }
+
+    .lang-switcher.open .lang-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-option:hover,
+    .lang-option:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .lang-option.active {
+      background: rgba(246, 166, 35, 0.18);
+      border-color: rgba(246, 166, 35, 0.45);
+      color: var(--gold-500);
+    }
+
+    .lang-option-check {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 900;
     }
 
     .icon-btn {
@@ -1153,6 +1273,10 @@
        PROGRESSIVE ENHANCEMENT: TABLET (min-width: 640px)
        ========================================================================== */
     @media (min-width: 640px) {
+      .header-brand img {
+        height: 34px;
+      }
+
       .header-brand span {
         display: inline-block;
       }
@@ -1262,7 +1386,10 @@
       .catalog-card,
       .cta-button,
       .nav-arrow,
-      .drawer-overlay {
+      .drawer-overlay,
+      .lang-btn,
+      .lang-menu,
+      .lang-chevron {
         transition: none !important;
         animation: none !important;
       }
@@ -1325,11 +1452,70 @@
   <!-- Header Bar -->
   <header class="header-bar">
     <div class="header-brand">
-      <img src="https://www.nutriponta.com.br/nutriponta-logo-white.png" alt="Nutriponta Pet Food" width="100"
-        height="20" />
+      <img src="./logo-nutriponta-white.png" alt="Nutriponta Pet Food" width="258"
+        height="107" />
       <span>Institucional • 2026</span>
     </div>
     <div class="header-controls">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false"
+          aria-controls="langMenu" aria-label="Selecionar idioma" title="Selecionar idioma">
+          <svg class="lang-flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+            <rect width="28" height="20" fill="#009B3A" />
+            <polygon points="14,2.5 25,10 14,17.5 3,10" fill="#FFDF00" />
+            <circle cx="14" cy="10" r="4.2" fill="#002776" />
+            <path d="M10.1 9.1c2.6-.7 5.4-.3 7.8.9" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+          </svg>
+          <span>PT</span>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Idiomas disponíveis">
+          <a class="lang-option active" href="./index.html" data-lang-target="pt" role="menuitem" aria-current="page">
+            <svg class="lang-flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+              <rect width="28" height="20" fill="#009B3A" />
+              <polygon points="14,2.5 25,10 14,17.5 3,10" fill="#FFDF00" />
+              <circle cx="14" cy="10" r="4.2" fill="#002776" />
+              <path d="M10.1 9.1c2.6-.7 5.4-.3 7.8.9" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+            </svg>
+            <span>Português</span>
+            <span class="lang-option-check" aria-hidden="true">✓</span>
+          </a>
+          <a class="lang-option" href="./en.html" data-lang-target="en" role="menuitem">
+            <svg class="lang-flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+              <rect width="28" height="20" fill="#B22234" />
+              <rect y="1.54" width="28" height="1.54" fill="#FFFFFF" />
+              <rect y="4.62" width="28" height="1.54" fill="#FFFFFF" />
+              <rect y="7.69" width="28" height="1.54" fill="#FFFFFF" />
+              <rect y="10.77" width="28" height="1.54" fill="#FFFFFF" />
+              <rect y="13.85" width="28" height="1.54" fill="#FFFFFF" />
+              <rect y="16.92" width="28" height="1.54" fill="#FFFFFF" />
+              <rect width="12.2" height="10.77" fill="#3C3B6E" />
+              <g fill="#FFFFFF">
+                <circle cx="2.2" cy="2" r="0.65" /><circle cx="4.7" cy="2" r="0.65" /><circle cx="7.2" cy="2" r="0.65" /><circle cx="9.7" cy="2" r="0.65" />
+                <circle cx="3.45" cy="3.8" r="0.65" /><circle cx="5.95" cy="3.8" r="0.65" /><circle cx="8.45" cy="3.8" r="0.65" />
+                <circle cx="2.2" cy="5.5" r="0.65" /><circle cx="4.7" cy="5.5" r="0.65" /><circle cx="7.2" cy="5.5" r="0.65" /><circle cx="9.7" cy="5.5" r="0.65" />
+                <circle cx="3.45" cy="7.3" r="0.65" /><circle cx="5.95" cy="7.3" r="0.65" /><circle cx="8.45" cy="7.3" r="0.65" />
+                <circle cx="2.2" cy="9" r="0.65" /><circle cx="4.7" cy="9" r="0.65" /><circle cx="7.2" cy="9" r="0.65" /><circle cx="9.7" cy="9" r="0.65" />
+              </g>
+            </svg>
+            <span>English</span>
+          </a>
+          <a class="lang-option" href="./es.html" data-lang-target="es" role="menuitem">
+            <svg class="lang-flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+              <rect width="28" height="20" fill="#AA151B" />
+              <rect y="5" width="28" height="10" fill="#F1BF00" />
+              <rect x="6" y="7.2" width="3.8" height="5.2" rx="1.6" fill="#AA151B" />
+              <rect x="6.7" y="6.2" width="2.4" height="1.2" rx="0.4" fill="#F1BF00" stroke="#AA151B" stroke-width="0.4" />
+              <rect x="6.9" y="8" width="2" height="1.8" fill="#F1BF00" />
+              <rect x="7.5" y="10" width="0.8" height="1.6" fill="#F1BF00" />
+            </svg>
+            <span>Español</span>
+          </a>
+        </div>
+      </div>
       <button class="icon-btn" id="btnFullscreen" title="Alternar Tela Cheia" aria-label="Alternar Tela Cheia">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
@@ -2047,8 +2233,53 @@
         });
       });
 
-      // Initialize Slide 1 (Index 0)
-      updateSlide(0);
+      // Language Switcher Dropdown
+      const langSwitcher = document.getElementById('langSwitcher');
+      const langToggle = document.getElementById('langToggle');
+      const langOptions = Array.from(document.querySelectorAll('.lang-option'));
+
+      function closeLangMenu() {
+        langSwitcher?.classList.remove('open');
+        langToggle?.setAttribute('aria-expanded', 'false');
+      }
+
+      langToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langSwitcher?.classList.toggle('open');
+        langToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (langSwitcher && !langSwitcher.contains(e.target)) {
+          closeLangMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && langSwitcher?.classList.contains('open')) {
+          closeLangMenu();
+          langToggle?.focus();
+        }
+      });
+
+      langOptions.forEach((option) => {
+        option.addEventListener('click', (e) => {
+          if (option.classList.contains('active')) {
+            e.preventDefault();
+            closeLangMenu();
+            return;
+          }
+          const baseHref = option.getAttribute('href').split('#')[0];
+          option.setAttribute('href', `${baseHref}#slide-${currentIndex + 1}`);
+        });
+      });
+
+      // Initialize Slide from URL Hash (#slide-N) or default to Slide 1
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialSlide = hashMatch
+        ? Math.min(Math.max(parseInt(hashMatch[1], 10) - 1, 0), totalSlides - 1)
+        : 0;
+      updateSlide(initialSlide);
     })();
   </script>
 </body>
